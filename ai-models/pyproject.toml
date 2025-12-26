@@ -1,0 +1,15 @@
+[project]
+name = "voxlor-ai-models"
+version = "0.1.0"
+description = "Python-based AI models for Voxlor"
+authors = ["Voxlor Team"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+torch = "^2.0.0"
+transformers = "^4.30.0"
+safetensors = "^0.3.1"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

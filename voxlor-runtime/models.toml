@@ -1,0 +1,26 @@
+# Voxlor Model Configuration
+# Static capability registration - no dynamic code
+
+[[model]]
+name = "reasoning_v1"
+capability = "Reasoning"
+path = "ai-models/reasoning_model.safetensors"
+tokenizer = "bpe_v1"
+
+[[model]]
+name = "classifier_v1"
+capability = "Classification"
+path = "ai-models/classifier_model.safetensors"
+tokenizer = "bpe_v1"
+
+[[model]]
+name = "intent_v1"
+capability = "IntentDetection"
+path = "ai-models/intent_classifier.safetensors"
+tokenizer = "bpe_v1"
+
+[[model]]
+name = "summarizer_v1"
+capability = "Summarization"
+path = "ai-models/summarizer_model.safetensors"
+tokenizer = "bpe_v1"

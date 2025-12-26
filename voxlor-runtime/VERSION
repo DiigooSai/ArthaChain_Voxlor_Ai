@@ -1,0 +1,14 @@
+Voxlor AI OS Kernel v1.0
+
+Release Date: 2024-12-18
+Status: FROZEN
+
+This version represents the stable kernel with:
+- Core traits (InferenceModel, MemoryProvider, CognitiveCore, Agent)
+- Cognitive flow (think → act → observe → reflect → stop)
+- Memory policy (similarity × confidence × freshness)
+- Agent lifecycle (state machine)
+- ProofOfCompute (hash-based)
+- Error handling (retry, trace, logging)
+
+⚠️ NO BREAKING CHANGES WITHOUT VERSION BUMP

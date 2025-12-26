@@ -1,0 +1,55 @@
+# Voxlor Runtime Docker Image
+# Minimal Alpine-based image for enterprise deployment
+# No Python, no build tools - only runtime binary + config
+
+FROM rust:1.75-alpine AS builder
+
+# Install build dependencies
+RUN apk add --no-cache musl-dev
+
+WORKDIR /build
+
+# Copy workspace
+COPY svdb-core/ svdb-core/
+COPY contracts/ contracts/
+COPY voxlor-runtime/ voxlor-runtime/
+COPY ai-models/ ai-models/
+
+# Build release binary
+WORKDIR /build/voxlor-runtime
+RUN cargo build --release
+
+# Runtime image - minimal Alpine
+FROM alpine:3.19
+
+# Install minimal runtime dependencies
+RUN apk add --no-cache ca-certificates
+
+# Create non-root user
+RUN adduser -D -s /bin/sh voxlor
+USER voxlor
+
+WORKDIR /app
+
+# Copy only the binary and config
+COPY --from=builder /build/voxlor-runtime/target/release/voxlor-runtime /app/voxlor
+COPY --from=builder /build/voxlor-runtime/voxlor.toml /app/
+COPY --from=builder /build/voxlor-runtime/models.toml /app/
+COPY --from=builder /build/ai-models/*.safetensors /app/models/
+
+# Create storage directory
+RUN mkdir -p /app/storage
+
+# Environment
+ENV RUST_LOG=info
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s \
+  CMD /app/voxlor info || exit 1
+
+# Expose no ports by default (CLI tool)
+# Add ports for future API server
+
+# Default command
+ENTRYPOINT ["/app/voxlor"]
+CMD ["info"]

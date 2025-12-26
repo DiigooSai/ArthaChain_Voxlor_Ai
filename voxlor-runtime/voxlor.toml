@@ -1,0 +1,33 @@
+# Voxlor Runtime Configuration
+# All behavior is explicit and auditable
+
+[runtime]
+max_concurrent_jobs = 8
+job_timeout_ms = 5000
+worker_threads = 4
+
+[memory]
+max_items = 1_000_000
+prune_policy = "confidence_decay"
+decay_factor = 0.95
+min_confidence = 0.1
+
+[observability]
+log_level = "info"
+metrics_enabled = true
+trace_enabled = true
+
+[permissions]
+allow_reasoning = true
+allow_summarization = true
+allow_classification = true
+allow_intent = false
+allow_embedding = true
+
+[models]
+config_path = "models.toml"
+validate_on_startup = true
+
+[tokenizer]
+version = "bpe_v1"
+validate_on_startup = true
